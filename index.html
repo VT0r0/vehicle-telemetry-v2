@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <title>Gateway do veículo | Console</title>
+
+</head>
+
+<body>
+    <aside>
+        <div class="brand"><b>◈</b> Veículo<br>Porta de entrada</div>
+        <div class="small">CONSOLE DE TELEMETRIA DE BORDA</div>
+        <nav aria-label="Navegação principal">
+            <button class="active" data-page="overview">▦ Visão geral</button>
+            <button data-page="diagnostics">◇ Diagnóstico</button>
+            <button data-page="gateway">⌁ Saúde do portal</button>
+            <button data-page="can">▤ CAN roteiro de ônibus</button>
+            <button data-page="simulation">◉ Simulação do veículo</button>
+        </nav>
+        <footer>Raspberry Pi · Fase 2<br>Protótipo GUI / Vi0.2 linha de base</footer>
+    </aside>
+    <main>
+        <header>
+            <div>
+                <div class="eyebrow">INTELIGÊNCIA DE VEÍCULOS / LOCAL CONSOLE</div>
+                <h1 id="heading">Visão geral do veículo</h1>
+                <div class="muted" id="subtitle">Gateway GW-001 · Veículo de demonstração</div>
+            </div>
+            <div class="controls">
+                <button id="theme" aria-label="Alternar o tema da cor">☀ Tema da luz</button>
+                <button id="toggle">Demo de pausa</button>
+            </div>
+        </header>
+        <div class="note" id="mode" role="status">SIMULAÇÃO · Todos os valores de exemplo são gerados localmente. Nenhum veículo está ligado.</div>
+        <section id="overview">
+            <div class="row">
+                <span class="badge" id="status">● Fluxo de demonstração ativo</span>
+                <span class="small" id="stamp">2026-11-29T17:42:16.560Z</span>
+            </div>
+            <div class="grid" id="metrics">
+                <div class="card">
+                    <div class="muted">Velocidade do veículo</div>
+                    <div class="metric">81 <span class="unit">km/h</span></div>
+                    <div>Amostra simulada</div>
+                    <div class="track">
+                        <i style="width: 33.75%;"></i>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="muted">Motor RPM</div>
+                    <div class="metric">1.550 <span class="unit">rpm</span></div>
+                    <div>Amostra simulada</div>
+                    <div class="track">
+                        <i style="width: 19.375%;"></i>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="muted">Refrigerante</div>
+                    <div class="metric">86 <span class="unit" data-moz-translations-id="0">°C</span></div>
+                    <div>Amostra simulada</div>
+                    <div class="track">
+                        <i style="width: 66.1539%;"></i>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="muted">Nível de combustível</div>
+                    <div class="metric">74 <span class="unit" data-moz-translations-id="0">%</span></div>
+                    <div>Amostra simulada</div>
+                    <div class="track">
+                        <i style="width: 74%;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="split">
+                <div class="card">
+                    <div class="row">
+                        <h2>Histórico de velocidade do veículo</h2>
+                        <span class="small">Amostras recentes · km/h</span>
+                    </div>
+                    <svg class="chart" id="chart" viewBox="0 0 560 220" role="img" aria-label="Vehicle speed history chart">
+                        <line class="gridline" x1="40" x2="540" y1="190" y2="190"></line>
+                        <text x="5" y="194">0</text>
+                        <line class="gridline" x1="40" x2="540" y1="147.5" y2="147.5"></line>
+                        <text x="5" y="151.5">60</text>
+                        <line class="gridline" x1="40" x2="540" y1="105" y2="105"></line>
+                        <text x="5" y="109">120</text>
+                        <line class="gridline" x1="40" x2="540" y1="62.5" y2="62.5"></line>
+                        <text x="5" y="66.5">180</text>
+                        <line class="gridline" x1="40" x2="540" y1="20" y2="20"></line>
+                        <text x="5" y="24">240</text>
+                        <path class="fill" d="M40 133.33333333333334 L56.12903225806451 134.75 L72.25806451612902 136.875 L88.38709677419355 138.29166666666666 L104.51612903225806 140.41666666666666 L120.64516129032258 141.83333333333334 L136.7741935483871 143.25 L152.90322580645162 143.95833333333334 L169.03225806451613 144.66666666666666 L185.16129032258064 145.375 L201.29032258064515 145.375 L217.41935483870967 144.66666666666666 L233.5483870967742 143.95833333333334 L249.67741935483872 143.25 L265.80645161290323 141.83333333333334 L281.93548387096774 140.41666666666666 L298.06451612903226 139 L314.19354838709677 136.875 L330.3225806451613 134.75 L346.4516129032258 133.33333333333334 L362.5806451612903 131.91666666666666 L378.7096774193548 129.79166666666666 L394.83870967741933 129.08333333333334 L410.96774193548384 127.66666666666666 L427.0967741935484 126.95833333333334 L443.2258064516129 126.95833333333334 L459.35483870967744 126.95833333333334 L475.48387096774195 127.66666666666666 L491.61290322580646 128.375 L507.741935483871 129.08333333333334 L523.8709677419355 130.5 L540 132.625 L540 190 L40 190 Z"></path>
+                        <path class="series" d="M40 133.33333333333334 L56.12903225806451 134.75 L72.25806451612902 136.875 L88.38709677419355 138.29166666666666 L104.51612903225806 140.41666666666666 L120.64516129032258 141.83333333333334 L136.7741935483871 143.25 L152.90322580645162 143.95833333333334 L169.03225806451613 144.66666666666666 L185.16129032258064 145.375 L201.29032258064515 145.375 L217.41935483870967 144.66666666666666 L233.5483870967742 143.95833333333334 L249.67741935483872 143.25 L265.80645161290323 141.83333333333334 L281.93548387096774 140.41666666666666 L298.06451612903226 139 L314.19354838709677 136.875 L330.3225806451613 134.75 L346.4516129032258 133.33333333333334 L362.5806451612903 131.91666666666666 L378.7096774193548 129.79166666666666 L394.83870967741933 129.08333333333334 L410.96774193548384 127.66666666666666 L427.0967741935484 126.95833333333334 L443.2258064516129 126.95833333333334 L459.35483870967744 126.95833333333334 L475.48387096774195 127.66666666666666 L491.61290322580646 128.375 L507.741935483871 129.08333333333334 L523.8709677419355 130.5 L540 132.625"></path>
+                        <text x="40" y="212">Mais cedo</text>
+                        <text x="505" y="212">Última</text>
+                    </svg>
+                </div>
+                <div class="card">
+                    <h2>Dados de operação do veículo</h2>
+                    <div id="operating">
+                        <div class="kv">
+                            <span>tensão do módulo</span>
+                            <strong>14.2 V</strong>
+                        </div>
+                        <div class="kv">
+                            <span>Carga do motor</span>
+                            <strong>42 %</strong>
+                        </div>
+                        <div class="kv">
+                            <span>Acelerador</span>
+                            <strong>26 %</strong>
+                        </div>
+                        <div class="kv">
+                            <span>Taxa de combustível</span>
+                            <strong>5.4 L/h</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="split">
+                <div class="card">
+                    <h2>Medições recentes</h2>
+                    <div class="scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>sinal</th>
+                                    <th>Leitura</th>
+                                    <th>Qualidade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="readings">
+                                <tr>
+                                    <td>Velocidade do veículo</td>
+                                    <td>81 km/h</td>
+                                    <td>ok</td>
+                                </tr>
+                                <tr>
+                                    <td>Motor RPM</td>
+                                    <td>1.550 rpm</td>
+                                    <td>ok</td>
+                                </tr>
+                                <tr>
+                                    <td>Refrigerante</td>
+                                    <td>86 °C</td>
+                                    <td>ok</td>
+                                </tr>
+                                <tr>
+                                    <td>Nível de combustível</td>
+                                    <td>74 %</td>
+                                    <td>ok</td>
+                                </tr>
+                                <tr>
+                                    <td>tensão do módulo</td>
+                                    <td>14.2 V</td>
+                                    <td>ok</td>
+                                </tr>
+                                <tr>
+                                    <td>Carga do motor</td>
+                                    <td>42 %</td>
+                                    <td>ok</td>
+                                </tr>
+                                <tr>
+                                    <td>Acelerador</td>
+                                    <td>26 %</td>
+                                    <td>ok</td>
+                                </tr>
+                                <tr>
+                                    <td>Taxa de combustível</td>
+                                    <td>5.4 L/h</td>
+                                    <td>ok</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Conectividade e armazenamento</h2>
+                    <div id="connectivity">
+                        <div class="kv">
+                            <span>Fonte de dados</span>
+                            <strong>Simulador</strong>
+                        </div>
+                        <div class="kv">
+                            <span>Adaptador</span>
+                            <strong>ECU virtual</strong>
+                        </div>
+                        <div class="kv">
+                            <span>Ônibus CAN</span>
+                            <strong>V2 planejado</strong>
+                        </div>
+                        <div class="kv">
+                            <span>Armazenamento</span>
+                            <strong>Demo apenas</strong>
+                        </div>
+                    </div>
+                    <p class="small">O modo ao vivo lê eventos persistidos, não respostas diretas da ECU.</p>
+                </div>
+            </div>
+        </section>
+        <section id="diagnostics" class="hidden">
+            <div class="card">
+                <h2>Diagnostic snapshot</h2>
+                <p id="faults">Demo: no active faults reported. Example only.</p>
+                <p class="muted">Read-only display. Clearing codes and ECU actuation are not supported.</p>
+            </div>
+        </section>
+        <section id="gateway" class="hidden">
+            <div class="card">
+                <h2>Gateway health</h2>
+                <div id="health">
+                    <div class="kv">
+                        <span>Source</span>
+                        <strong>Simulation</strong>
+                    </div>
+                    <div class="kv">
+                        <span>Latest health event</span>
+                        <strong>Example gateway healthy</strong>
+                    </div>
+                    <div class="kv">
+                        <span>CPU / RAM / disk</span>
+                        <strong>Not measured in demo</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:15px">
+                <h2>Connect to local gateway API</h2>
+                <p class="muted">Available when served by the Phase 2 FastAPI application. Token is kept only in memory.</p>
+                <div class="controls">
+                    <input id="token" type="password" autocomplete="off" placeholder="Bearer API token" aria-label="API token">
+                    <button id="connect">Connect to API</button>
+                    <button id="demo">Return to demo</button>
+                </div>
+                <p id="apiMessage" role="status"></p>
+            </div>
+        </section>
+        <section id="can" class="hidden">
+            <div class="card">
+                <h2>Direct CAN bus · Version 2 roadmap</h2>
+                <span class="badge">Planned · not connected</span>
+                <div class="kv">
+                    <span>SocketCAN receive-only interface</span>
+                    <span>Planned</span>
+                </div>
+                <div class="kv">
+                    <span>DBC decoding and signal mapping</span>
+                    <span>Planned</span>
+                </div>
+                <div class="kv">
+                    <span>Raw frame capture / replay</span>
+                    <span>Planned</span>
+                </div>
+                <div class="kv">
+                    <span>CAN FD / passive ISO-TP</span>
+                    <span>Evaluation</span>
+                </div>
+                <p class="muted">No CAN transmission or remote commands are available.</p>
+            </div>
+        </section>
+        <section id="simulation" class="hidden">
+            <div class="vehicle-screen" aria-label="Conjunto animado de instrumentos do veículo">
+                <div class="cluster-topbar">
+                    <span id="simStatus">Simulação ativa</span>
+                    <div class="cluster-controls">
+                        <button id="simToggle" type="button">Pausar</button>
+                        <button id="simReset" type="button">Repor</button>
+                        <a class="cluster-link" href="hud-pt.html" target="_blank" rel="noopener">Abrir exemplo HUD completo</a>
+                    </div>
+                </div>
+                <div class="cluster-grid">
+                    <div class="gauge gauge-speed">
+                        <div class="gauge-ring"><div class="gauge-content"><span id="simSpeed" class="gauge-value">72</span><span class="gauge-unit">km/h</span></div></div>
+                        <span class="gauge-label">VELOCIDADE</span>
+                    </div>
+                    <div class="cluster-center">
+                        <div class="gear-display"><span id="simGear">D</span></div>
+                        <div class="road-state" id="simRoad">Condução urbana</div>
+                        <div class="cluster-bars">
+                            <div class="cluster-bar"><div class="cluster-bar-label"><span>Líquido de refrigeração</span><strong id="simCoolant">86 °C</strong></div><div class="bar-track"><i id="simCoolantBar"></i></div></div>
+                            <div class="cluster-bar"><div class="cluster-bar-label"><span>Combustível</span><strong id="simFuel">74%</strong></div><div class="bar-track"><i id="simFuelBar"></i></div></div>
+                        </div>
+                    </div>
+                    <div class="gauge gauge-rpm">
+                        <div class="gauge-ring"><div class="gauge-content"><span id="simRpm" class="gauge-value">1.8</span><span class="gauge-unit">×1000 rpm</span></div></div>
+                        <span class="gauge-label">RPM DO MOTOR</span>
+                    </div>
+                </div>
+                <div class="cluster-footer cluster-footer-expanded">
+                    <div class="cluster-data"><span>Aceleração</span><strong id="simThrottle">38%</strong></div>
+                    <div class="cluster-data"><span>Carga do motor</span><strong id="simLoad">42%</strong></div>
+                    <div class="cluster-data"><span>Tensão</span><strong id="simVoltage">14.2 V</strong></div>
+                    <div class="cluster-data"><span>Viagem</span><strong id="simTrip">12.4 km</strong></div>
+                    <div class="cluster-data"><span>Temp. admissão</span><strong id="simIntake">31 °C</strong></div>
+                    <div class="cluster-data"><span>Temp. do óleo</span><strong id="simOil">94 °C</strong></div>
+                    <div class="cluster-data"><span>Pressão MAP</span><strong id="simMap">84 kPa</strong></div>
+                    <div class="cluster-data"><span>Overboost</span><strong id="simBoost">0.18 bar</strong></div>
+                    <div class="cluster-data"><span>Correção ST</span><strong id="simTrimShort">+1.5%</strong></div>
+                    <div class="cluster-data"><span>Correção LT</span><strong id="simTrimLong">-0.8%</strong></div>
+                    <div class="cluster-data"><span>Avanço ignição</span><strong id="simTiming">18.4°</strong></div>
+                    <div class="cluster-data"><span>Sonda O₂</span><strong id="simOxygen">0.72 V</strong></div>
+                    <div class="cluster-data"><span>Pressão barométrica</span><strong id="simBarometric">101 kPa</strong></div>
+                    <div class="cluster-data"><span>Caudal de combustível</span><strong id="simFuelFlow">5.4 L/h</strong></div>
+                    <div class="cluster-data"><span>Binário estimado</span><strong id="simTorque">186 Nm</strong></div>
+                    <div class="cluster-data"><span>Sinal da ECU</span><strong id="simSignal">Excelente</strong></div>
+                </div>
+                <div class="accelerator" aria-label="Animação do pedal do acelerador"><span>Acelerador</span><div class="accelerator-track"><i id="simThrottleBar"></i></div></div>
+            </div>
+        </section>
+    </main>
+<script src="../assets/js/gui-pt.js"></script>
+</body>
+
+</html>
