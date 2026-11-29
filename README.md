@@ -18,6 +18,10 @@ The project targets individual vehicle monitoring, fleet operations, workshop di
 
 The showcase console includes a responsive overview, vehicle diagnostics, gateway health, a CAN roadmap view, and an optional read-only local API connection. The demo runs without hardware or external JavaScript libraries.
 
+### Vehicle dashboard cluster
+
+![Vehicle dashboard cluster](assets/images/cluster-image-dark.png)
+
 ### Light theme
 
 ![Light theme dashboard](assets/images/dashboard-light.png)
